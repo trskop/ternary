@@ -1,0 +1,125 @@
+name: &this ternary
+version: "0.0.1.0"
+synopsis: |
+  Versatile implementation of three-valued logic
+
+description: |
+  Versatile implementation of three-valued logic that can be used as a drop-in
+  replacement for the standard @Bool@ type.
+
+  For usage examples see "Data.Ternary" module.
+
+github: trskop/ternary
+license: BSD3
+license-file: LICENSE
+author: Peter Trško
+maintainer: peter.trsko@gmail.com
+copyright: (c) 2026 Peter Trško
+category: Data
+
+extra-source-files:
+  - ChangeLog.md
+  - README.md
+
+flags:
+  pedantic:
+    description: Turn on additional warning flags
+    manual: true
+    default: false
+
+default-extensions:
+  - BlockArguments # GHC ≥8.6
+  - DeriveDataTypeable # GHC ≥6.8
+  - DeriveGeneric # GHC ≥7.2
+  - DerivingStrategies # GHC ≥8.2
+  - DerivingVia # GHC ≥8.6
+  - ExplicitNamespaces # GHC ≥7.6
+  - GeneralizedNewtypeDeriving # GHC ≥6.8
+  - ImportQualifiedPost # GHC ≥8.10
+  - InstanceSigs # GHC ≥7.6
+  - LambdaCase # GHC ≥7.6
+  - NoImplicitPrelude # GHC ≥6.8
+  - PatternSynonyms # GHC ≥7.8
+  - TypeApplications # GHC ≥8.0
+  - TypeOperators # GHC ≥6.8
+
+# Extensions intentionally enabled only per module.
+other-extensions:
+  - CPP # GHC ≥6.8
+
+dependencies:
+  - base >=4.17 && <5
+  # ^ Base 4.17.0.0 is bundled with GHC 9.4.1. This means that older GHC
+  # versions are no longer supported.
+  #
+  # Version of base cannot go bellow 4.10, which is the first version that
+  # provides required definitions of `IsLabel` and `HasField` type classes.
+
+# All the dependencies that we use with version bounds. This keeps them all
+# consistent by the virtue of sharing.
+_dependencies:
+  - &QuickCheck                   "QuickCheck >=2.14.1 && <3"
+  - &aeson                        "aeson >=2 && <3"
+  - &binary                       "binary >=0.5 && <1"
+  - &deepseq                      "deepseq >=1.4.6 && <2"
+  - &dhall                        "dhall >=1.39.0"
+  - &hashable                     "hashable >=1.3 && <2"
+  - &lattices                     "lattices >=2 && <3"
+
+  # Testing frameworks and testing specific packages:
+  - &tasty                        "tasty >=1.4 && <2"
+  - &tasty-hunit                  "tasty-hunit >=0.10 && <1"
+  - &tasty-quickcheck             "tasty-quickcheck >=0.10 && <1"
+
+ghc-options:
+  - "-Wall"
+  - "-Wcompat" # GHC ≥8.0
+  - "-Wimplicit-prelude" # GHC ≥6.8
+  - "-Winvalid-haddock" # GHC ≥9.0
+  - "-Wmissing-deriving-strategies" # GHC ≥8.8
+  - "-Wmissing-export-lists" # GHC ≥8.4
+  - "-Woperator-whitespace" # GHC ≥9.2
+  - "-Wprepositive-qualified-module" # GHC ≥8.10
+  - "-Wunused-packages" # GHC ≥8.10
+
+when:
+  - condition: flag(pedantic)
+    ghc-options:
+      - "-Werror" # GHC ≥6.8
+
+library:
+  source-dirs: src
+
+  dependencies:
+    - *QuickCheck
+    - *aeson
+    - *binary
+    - *deepseq
+    - *dhall
+    - *hashable
+    - *lattices
+
+  ghc-options:
+    - "-Wmissing-import-lists" # GHC ≥7.0
+
+tests:
+  ternary-unit-test:
+    source-dirs: test
+    main: Main.hs
+
+    default-extensions:
+      - ScopedTypeVariables # GHC ≥6.8
+
+    dependencies:
+      - *this
+
+      - *hashable
+      - *lattices
+      - *tasty
+      - *tasty-hunit
+      - *tasty-quickcheck
+
+    ghc-options:
+      - "-threaded"
+      - "-rtsopts"
+      - "-with-rtsopts=-N"
