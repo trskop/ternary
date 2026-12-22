@@ -1,5 +1,5 @@
 -- Module:      Main
--- Description: Unit tests for overloaded-records
+-- Description: Unit tests for ternary package
 -- Copyright:   (c) 2026 Peter Trško
 -- License:     BSD3
 --
@@ -7,7 +7,7 @@
 -- Stability:   experimental
 -- Portability: GHC specific language extensions.
 --
--- __TL;DR__ Unit tests for @overloaded-records@ package.
+-- __TL;DR__ Unit tests for @ternary@ package.
 module Main
     ( main
     )
