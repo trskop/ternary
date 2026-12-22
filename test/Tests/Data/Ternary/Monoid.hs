@@ -14,24 +14,52 @@ module Tests.Data.Ternary.Monoid
     )
   where
 
+import Control.Applicative (pure, )
 import Data.Bool (Bool, )
+import Data.Monoid (mempty, )
 import Data.Monoid qualified as Monoid
     ( First(First, getFirst)
     , Last(Last, getLast)
     , )
+import Data.Semigroup ((<>), )
 
 import Test.Tasty (TestTree, testGroup, )
---import Test.Tasty.HUnit ((@?=), testCase, )
+import Test.Tasty.HUnit (testCase, )
 import Test.Tasty.QuickCheck ((===), testProperty, )
 
-import Data.Ternary (Ternary, fromMaybe, toMaybe, )
+import Data.Ternary (Ternary(False, True), fromMaybe, toMaybe, )
+import Data.Ternary qualified as Ternary (and, or, )
 import Data.Ternary.Internal.Compat (type List, )
 import Data.Ternary.Monoid
+
+import TestUtils.HUnit (assertExpectedButGot, )
 
 
 tests :: List TestTree
 tests =
-    [ testGroup "fromFirst / toFirst"
+    [ testGroup "Monoid All"
+        [ testProperty "(<>) ≅ and" \x y ->
+            getAll (All x <> All y) === (x `Ternary.and` y)
+
+        , testCase "mempty" do
+            case getAll mempty of
+                True -> pure ()
+                x    -> assertExpectedButGot "" True x
+
+        ]
+
+    , testGroup "Monoid Any"
+        [ testProperty "(<>) ≅ or" \x y ->
+            getAny (Any x <> Any y) === (x `Ternary.or` y)
+
+        , testCase "mempty" do
+            case getAny mempty of
+                False -> pure ()
+                x     -> assertExpectedButGot "" False x
+
+        ]
+
+    , testGroup "fromFirst / toFirst"
         [ testProperty "fromFirst = fromMaybe . getFirst" \(x :: Monoid.First Bool) ->
             fromFirst x === fromMaybe (Monoid.getFirst x)
 

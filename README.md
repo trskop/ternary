@@ -16,6 +16,9 @@ replacement for the standard `Bool` type.
 The BSD 3-Clause License, see [LICENSE][] file for details.
 
 
+[Hackage: ternary]:
+  https://hackage-content.haskell.org/package/ternary
+  "ternary package on Hackage"
 [Haskell.org]:
   http://www.haskell.org
   "The Haskell Programming Language"
