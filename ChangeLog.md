@@ -1,14 +1,36 @@
 # ChangeLog / ReleaseNotes
 
-This package uses [Haskell Package Versioning Policy (PVP)][PVP].
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog][], and this project adheres to
+[Haskell Package Versioning Policy (PVP)][PVP].
 
 
-## Version 0.0.1.0
+## [0.0.2.0][]
 
-Initial version.
+### Fixed
+
+* `Data.Foldable1` missing when building with `base` < 4.18, fixed by depending
+  on `foldable1-classes-compat` when building with GHC < 9.6.
+
+### Changed
+
+* Small documentation updates.
+
+
+## 0.0.1.0 - 2026-12-22
+
+_Initial version._
 
 
 
 [PVP]:
   https://pvp.haskell.org/
   "Haskell Package Versioning Policy"
+
+[Keep a Changelog]:
+  https://keepachangelog.com/en/1.0.0/
+  "Keep a Changelog v1.0.0"
+
+[Unreleased]: https://github.com/olivierlacan/keep-a-changelog/compare/0.0.2.0...HEAD
+[0.0.2.0]: https://github.com/olivierlacan/keep-a-changelog/compare/0.0.1.0...0.0.2.0

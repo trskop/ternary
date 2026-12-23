@@ -1,5 +1,5 @@
 name: &this ternary
-version: "0.0.1.0"
+version: "0.0.2.0"
 synopsis: |
   Versatile implementation of three-valued logic
 
@@ -63,6 +63,10 @@ _dependencies:
   - &binary                       "binary >=0.5 && <1"
   - &deepseq                      "deepseq >=1.4.6 && <2"
   - &dhall                        "dhall >=1.39.0 && <2"
+  - &foldable1-classes-compat     "foldable1-classes-compat >=0.1 && <1"
+  # ^ Provides Data.Bifoldable1, Data.Foldable1 both were introduced in
+  # base-4.18.0.0 (GHC 9.6.1). For that reason it should be used with condition
+  # "impl(ghc < 9.6)".
   - &hashable                     "hashable >=1.3 && <2"
   - &lattices                     "lattices >=2 && <3"
 
@@ -101,6 +105,11 @@ library:
 
   ghc-options:
     - "-Wmissing-import-lists" # GHC ≥7.0
+
+  when:
+    - condition: impl(ghc < 9.6)
+      dependencies:
+        - *foldable1-classes-compat
 
 tests:
   ternary-unit-test:
