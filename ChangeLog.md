@@ -6,7 +6,23 @@ The format is based on [Keep a Changelog][], and this project adheres to
 [Haskell Package Versioning Policy (PVP)][PVP].
 
 
-## [0.0.2.0][]
+## [0.0.2.1][] - 2026-12-23
+
+_Uploaded to Hackage_
+
+### Fixed
+
+* Links in Changelog
+
+### Changed
+
+* Small documentation updates.
+* Better README
+
+
+## [0.0.2.0][] - 2026-12-23
+
+_Not uploaded to Hackage_
 
 ### Fixed
 
@@ -32,5 +48,6 @@ _Initial version._
   https://keepachangelog.com/en/1.0.0/
   "Keep a Changelog v1.0.0"
 
-[Unreleased]: https://github.com/olivierlacan/keep-a-changelog/compare/0.0.2.0...HEAD
-[0.0.2.0]: https://github.com/olivierlacan/keep-a-changelog/compare/0.0.1.0...0.0.2.0
+[Unreleased]: https://github.com/trskop/ternary/compare/0.0.2.0...HEAD
+[0.0.2.0]: https://github.com/trskop/ternary/compare/0.0.1.0...0.0.2.0
+[0.0.2.0]: https://github.com/trskop/ternary/compare/0.0.2.0...0.0.2.1

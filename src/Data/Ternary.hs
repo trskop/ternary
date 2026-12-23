@@ -199,10 +199,11 @@ import Data.Ternary.Monoid qualified as Monoid
 -- #top-level#
 --
 -- [/Three-valued logic/](https://en.wikipedia.org/wiki/Three-valued_logic) is
--- a logic that has three distinct logical values instead of sthe standard two
+-- a logic that has three distinct logical values instead of the standard two
 -- like `Bool` has. The meaning, and axioms, of various three-valued logics may
--- differ slightly. This implementation recognises the following logical
--- values:
+-- differ slightly, see [the /Three-valued logical operations/ section
+-- ](#logic-operations) for details on what is provided. This implementation
+-- recognises the following logical values:
 --
 -- [`False`, `True`]:
 --     Truth values with the same meaning as the values of the `Bool` type.
