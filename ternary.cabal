@@ -10,7 +10,22 @@ synopsis:       Versatile implementation of three-valued logic
 description:    Versatile implementation of three-valued logic that can be used as a drop-in
                 replacement for the standard @Bool@ type.
                 .
-                For usage examples see "Data.Ternary" module.
+                The following logical values are defined by this package:
+                .
+                * `Data.Ternary.False`, `Data.Ternary.Unknown`, `Data.Ternary.True`
+                .
+                The above values can be also represented using alternative data constructors:
+                .
+                * @`Data.Ternary.IsBool` "Data.Bool".`Data.Bool.False`@,
+                  `Data.Ternary.Unknown`,
+                  @`Data.Ternary.IsBool` "Data.Bool".`Data.Bool.True`@
+                .
+                * @`Data.Ternary.MkTernary` (`Data.Maybe.Just` "Data.Bool".`Data.Bool.False`)@,
+                  @`Data.Ternary.MkTernary` `Data.Maybe.Nothing`@,
+                  @`Data.Ternary.MkTernary` (`Data.Maybe.Just` "Data.Bool".`Data.Bool.True`)@
+                .
+                For /usage examples/ see section with the same name in
+                "Data.Ternary#usage-examples" module.
 category:       Data
 homepage:       https://github.com/trskop/ternary#readme
 bug-reports:    https://github.com/trskop/ternary/issues
