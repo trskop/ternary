@@ -392,9 +392,6 @@ instance Binary Ternary where
 --     documentation in /Importing/ section of "Data.Ternary#importing" module
 --     to understand how to resolve this.
 --
--- *   Be aware that this function conflicts with the function of the same name
---     exported by "Data.Foldable" as well as "Prelude".
---
 -- === See also:
 --
 -- * Documentation of @("Algebra.Lattice".`/\`)@ method.
@@ -455,9 +452,6 @@ infixr 3 `and`
 --     "Data.Foldable", "Data.List", and re-exported by "Prelude". See
 --     documentation in /Importing/ section of "Data.Ternary#importing" module
 --     to understand how to resolve this.
---
--- *   Be aware that this function conflicts with the function of the same name
---     exported by "Data.Foldable" as well as "Prelude".
 --
 -- === See also:
 --

@@ -231,19 +231,19 @@ or = getAny #. foldMap (Any $#)
 --
 -- Basic usage:
 --
--- >>> any (> 3) []
+-- >>> any (`gt` 3) []
 -- False
 --
--- >>> any (> 3) [1,2]
+-- >>> any (`gt` 3) [1,2]
 -- False
 --
--- >>> any (> 3) [1,2,3,4,5]
+-- >>> any (`gt` 3) [1,2,3,4,5]
 -- True
 --
--- >>> any (> 3) [1..]
+-- >>> any (`gt` 3) [1..]
 -- True
 --
--- >>> any (> 3) [0, -1..]
+-- >>> any (`gt` 3) [0, -1..]
 -- * Hangs forever *
 any :: Foldable t => (a -> Ternary) -> t a -> Ternary
 any p = getAny #. foldMap (Any #. p)
@@ -334,9 +334,9 @@ infix 4 `elem`, `notElem`
 -- === Notes:
 --
 -- *   This definition conflicts with the function of the same name exported by
---     "Data.Foldable" (re-exported by "Prelude") and "Data.List". See
---     documentation in /Importing/ section of "Data.Ternary#importing" module
---     to understand how to resolve this.
+--     "Data.Foldable" and "Data.List". See documentation in /Importing/
+--     section of "Data.Ternary#importing" module to understand how to resolve
+--     this.
 --
 -- *   This function uses the "Data.Foldable".`Foldable.foldMap` method of
 --     `Foldable`, which means that optimised implementation for a specific
@@ -346,7 +346,7 @@ infix 4 `elem`, `notElem`
 --     "Data.Foldable".`Foldable.foldMap` method of a specific `Foldable`
 --     instance.
 --
--- ==== __Examples__
+-- === __Usage Examples:__
 --
 -- Basic usage:
 --

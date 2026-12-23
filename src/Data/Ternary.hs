@@ -559,7 +559,8 @@ import Data.Ternary.Monoid qualified as Monoid
 -- >  True      | False   | Unknown | True
 -- > -----------|---------|---------|---------
 --
--- See documentation of @(`Algebra.Lattice./\`)@\/`and` for more information.
+-- See documentation of @(`Algebra.Lattice./\`)@\/@(`&&`)@\/`and` for more
+-- information.
 --
 -- > -----------------------------------------
 -- >   Join operation / logical OR
@@ -573,7 +574,8 @@ import Data.Ternary.Monoid qualified as Monoid
 -- >  True      | True    | True    | True
 -- > -----------|---------|---------|---------
 --
--- See documentation of @(`Algebra.Lattice.\/`)@\/`or` for more information.
+-- See documentation of @(`Algebra.Lattice.\/`)@\/@(`||`)@\/`or` for more
+-- information.
 --
 -- > ---------------------
 -- >   Logical negation
@@ -897,6 +899,12 @@ toBool x = \case
 -- @
 -- fromMaybe = "Data.Maybe".`Data.Maybe.maybe` `Unknown` `IsBool`
 -- @
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Data.Maybe". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 fromMaybe :: Maybe Bool -> Ternary
 fromMaybe = MkTernary
 
@@ -1301,6 +1309,12 @@ infix 4 `lt`, `le`, `gt`, `ge`
 -- isNothing = `IsBool` `Data.Function..` "Data.Maybe".`Data.Maybe.isNothing`
 -- @
 --
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Data.Maybe". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
+--
 -- === __Usage examples:__
 --
 -- >>> isNothing (Nothing @())
@@ -1352,6 +1366,12 @@ isNothing = \case
 -- isJust = `IsBool` `Data.Function..` "Data.Maybe".`Data.Maybe.isJust`
 -- @
 --
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Data.Maybe". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
+--
 -- === __Usage examples:__
 --
 -- >>> isJust (Nothing @())
@@ -1380,6 +1400,12 @@ isJust = \case
 -- isRight = `Algebra.Heyting.neg` `Data.Function..` `isLeft`
 -- @
 --
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Data.Either". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
+--
 -- === __Usage examples:__
 --
 -- >>> isRight (Left ())
@@ -1407,6 +1433,12 @@ isRight = \case
 -- @
 -- isLeft = `Algebra.Heyting.neg` `Data.Function..` `isRight`
 -- @
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Data.Either". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 --
 -- === __Usage examples:__
 --
@@ -1447,6 +1479,12 @@ isLeft = \case
 -- @
 -- `unless` = `when` . `Algebra.Heyting.neg`
 -- @
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Control.Monad". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 --
 -- === __Usage examples__
 --
@@ -1490,6 +1528,12 @@ unless = \case
 -- @
 -- `when` = `unless` . `Algebra.Heyting.neg`
 -- @
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Control.Monad". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 --
 -- === __Usage examples__
 --
@@ -1600,6 +1644,12 @@ known = \case
 -- `guard` `True` = `pure` ()
 -- `guard` _    = `empty` -- Note that this is used for `False` and `Unknown`
 -- @
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Control.Monad". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 --
 -- === __Usage examples__
 --
@@ -1996,6 +2046,12 @@ toIntegral = \case
 -- 255
 -- >>> fromIntegral (-1 :: Word8)
 -- True
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the function of the same name exported by
+--     "Prelude". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 fromIntegral :: Integral a => a -> Ternary
 fromIntegral n = case compare (toInteger n) 0 of
     LT -> False

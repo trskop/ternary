@@ -94,9 +94,15 @@ import Data.Ternary.Internal.Core qualified as Ternary (and, or, toMaybe, )
 -- `All` x `<>` `All` y = `All` (x \`"Data.Ternary".`Ternary.and`\` y)
 -- @
 --
+-- === Notes:
+--
+-- *   This definition conflicts with the `Data.Monoid.All` exported by
+--     "Data.Monoid". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
+--
 -- === __Usage Examples:__
 --
--- >>> All True <> mempty <> All False)
+-- >>> All True <> mempty <> All False
 -- All {getAll = False}
 --
 -- >>> mconcat (map (\x -> All (even x)) [2,4,6,7,8])
@@ -135,6 +141,12 @@ instance Monoid All where
 -- @
 -- `Any` x `<>` `Any` y = `Any` (x \`"Data.Ternary".`Ternary.or`\` y)
 -- @
+--
+-- === Notes:
+--
+-- *   This definition conflicts with the `Data.Monoid.Any` exported by
+--     "Data.Monoid". See documentation in /Importing/ section of
+--     "Data.Ternary#importing" module to understand how to resolve this.
 --
 -- === __Usage Examples:__
 --
