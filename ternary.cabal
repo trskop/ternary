@@ -12,20 +12,17 @@ description:    Versatile implementation of three-valued logic that can be used 
                 .
                 The following logical values are defined by this package:
                 .
-                * `Data.Ternary.False`, `Data.Ternary.Unknown`, `Data.Ternary.True`
+                * `False`, `Unknown`, `True`
                 .
                 The above values can be also represented using alternative data constructors:
                 .
-                * @`Data.Ternary.IsBool` "Data.Bool".`Data.Bool.False`@,
-                  `Data.Ternary.Unknown`,
-                  @`Data.Ternary.IsBool` "Data.Bool".`Data.Bool.True`@
+                * @IsBool Data.Bool.False@, @Unknown@, @IsBool Data.Bool.True@
                 .
-                * @`Data.Ternary.MkTernary` (`Data.Maybe.Just` "Data.Bool".`Data.Bool.False`)@,
-                  @`Data.Ternary.MkTernary` `Data.Maybe.Nothing`@,
-                  @`Data.Ternary.MkTernary` (`Data.Maybe.Just` "Data.Bool".`Data.Bool.True`)@
+                * @MkTernary (Just Data.Bool.False)@, @MkTernary Nothing@,
+                  @MkTernary (Just Data.Bool.True)@
                 .
                 For /usage examples/ see section with the same name in
-                "Data.Ternary#usage-examples" module.
+                "Data.Ternary" module.
 category:       Data
 homepage:       https://github.com/trskop/ternary#readme
 bug-reports:    https://github.com/trskop/ternary/issues
