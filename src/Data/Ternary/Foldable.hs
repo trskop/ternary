@@ -57,11 +57,11 @@ import Data.Ternary.Monoid (All(All, getAll), Any(Any, getAny), )
 -- === __Special cases:__
 --
 -- @
--- `null` = `Data.Ternary.liftBool` "Data.Foldable".`Foldable.null`
+-- `null` = `Data.Ternary.liftBool` "Data.Foldable".`Data.Foldable.null`
 -- @
 --
 -- @
--- `null` = `IsBool` `.` "Data.Foldable".`Foldable.null`
+-- `null` = `IsBool` `.` "Data.Foldable".`Data.Foldable.null`
 -- @
 --
 -- === Notes:
@@ -71,12 +71,12 @@ import Data.Ternary.Monoid (All(All, getAll), Any(Any, getAny), )
 --     documentation in /Importing/ section of "Data.Ternary#importing" module
 --     to understand how to resolve this.
 --
--- *   This function uses the "Data.Foldable".`Foldable.null` method of
+-- *   This function uses the "Data.Foldable".`Data.Foldable.null` method of
 --     `Foldable` so that optimised implementation for a specific structure can
 --     be used.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.null` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.null` method of a specific `Foldable`
 --     instance.
 null :: Foldable t => t a -> Ternary
 null = IsBool . Foldable.null
@@ -95,12 +95,12 @@ null = IsBool . Foldable.null
 --     documentation in /Importing/ section of "Data.Ternary#importing" module
 --     to understand how to resolve this.
 --
--- *   This function uses the "Data.Foldable".`Foldable.foldMap` method of
+-- *   This function uses the "Data.Foldable".`Data.Foldable.foldMap` method of
 --     `Foldable` so that optimised implementation for a specific structure can
 --     be used.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.foldMap` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.foldMap` method of a specific `Foldable`
 --     instance.
 --
 -- === __Usage examples:__
@@ -136,12 +136,12 @@ and = getAll #. foldMap (All $#)
 --     documentation in /Importing/ section of "Data.Ternary#importing" module
 --     to understand how to resolve this.
 --
--- *   This function uses the "Data.Foldable".`Foldable.foldMap` method of
+-- *   This function uses the "Data.Foldable".`Data.Foldable.foldMap` method of
 --     `Foldable` so that optimised implementation for a specific structure can
 --     be used.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.foldMap` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.foldMap` method of a specific `Foldable`
 --     instance.
 --
 -- === __Usage examples:__
@@ -219,12 +219,12 @@ or = getAny #. foldMap (Any $#)
 --     documentation in /Importing/ section of "Data.Ternary#importing" module
 --     to understand how to resolve this.
 --
--- *   This function uses the "Data.Foldable".`Foldable.foldMap` method of
+-- *   This function uses the "Data.Foldable".`Data.Foldable.foldMap` method of
 --     `Foldable` so that optimised implementation for a specific structure can
 --     be used.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.foldMap` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.foldMap` method of a specific `Foldable`
 --     instance.
 --
 -- === __Usage examples:__
@@ -262,7 +262,7 @@ any p = getAny #. foldMap (Any #. p)
 -- === __Special cases:__
 --
 -- @
--- elem = `Data.Ternary.liftBool2` "Data.Foldable".`Foldable.elem`
+-- elem = `Data.Ternary.liftBool2` "Data.Foldable".`Data.Foldable.elem`
 -- @
 --
 -- === Notes:
@@ -274,12 +274,12 @@ any p = getAny #. foldMap (Any #. p)
 --
 -- *   Function `elem` is often used in infix form: @x \``elem`\` xs@
 --
--- *   This function uses the "Data.Foldable".`Foldable.elem` method of
+-- *   This function uses the "Data.Foldable".`Data.Foldable.elem` method of
 --     `Foldable`, which means that optimised implementation for a specific
 --     structure is used automatically.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.elem` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.elem` method of a specific `Foldable`
 --     instance.
 elem :: (Foldable t, Eq a) => a -> t a -> Ternary
 elem x = IsBool . Foldable.elem x
@@ -296,7 +296,7 @@ elem x = IsBool . Foldable.elem x
 -- === __Special cases:__
 --
 -- @
--- `notElem` = `Data.Ternary.liftBool2` "Data.Foldable".`Foldable.notElem`
+-- `notElem` = `Data.Ternary.liftBool2` "Data.Foldable".`Data.Foldable.notElem`
 -- @
 --
 -- === Notes:
@@ -308,13 +308,13 @@ elem x = IsBool . Foldable.elem x
 --
 -- *   Function `notElem` is often used in infix form: @x \``notElem`\` xs@
 --
--- *   This function uses the "Data.Foldable".`Foldable.notElem` which is built
---     using "Data.Foldable".`Foldable.elem` method of `Foldable`. That means
---     that optimised implementation for a specific structure is used
---     automatically.
+-- *   This function uses the "Data.Foldable".`Data.Foldable.notElem` which is
+--     built using "Data.Foldable".`Data.Foldable.elem` method of `Foldable`.
+--     That means that optimised implementation for a specific structure is
+--     used automatically.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.elem` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.elem` method of a specific `Foldable`
 --     instance.
 notElem :: (Foldable t, Eq a) => a -> t a -> Ternary
 notElem x = IsBool . Foldable.notElem x
@@ -338,12 +338,12 @@ infix 4 `elem`, `notElem`
 --     section of "Data.Ternary#importing" module to understand how to resolve
 --     this.
 --
--- *   This function uses the "Data.Foldable".`Foldable.foldMap` method of
+-- *   This function uses the "Data.Foldable".`Data.Foldable.foldMap` method of
 --     `Foldable`, which means that optimised implementation for a specific
 --     structure is used automatically.
 --
 -- *   Complexity is the same as the complexity of the
---     "Data.Foldable".`Foldable.foldMap` method of a specific `Foldable`
+--     "Data.Foldable".`Data.Foldable.foldMap` method of a specific `Foldable`
 --     instance.
 --
 -- === __Usage Examples:__

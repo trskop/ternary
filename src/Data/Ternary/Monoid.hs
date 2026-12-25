@@ -87,11 +87,13 @@ import Data.Ternary.Internal.Core qualified as Ternary (and, or, toMaybe, )
 --
 -- * @"Algebra.Lattice".`Algebra.Lattice.Join` `Ternary`@ as `Any`.
 
+-- ----------------------------------------------------------------------------
+
 -- | `Ternary` monoid under conjunction @(`Algebra.Lattice./\`)@ \/
--- @"Data.Ternary".`Ternary.and`@.
+-- @"Data.Ternary".`Data.Ternary.and`@.
 --
 -- @
--- `All` x `<>` `All` y = `All` (x \`"Data.Ternary".`Ternary.and`\` y)
+-- `All` x `<>` `All` y = `All` (x \`"Data.Ternary".`Data.Ternary.and`\` y)
 -- @
 --
 -- === Notes:
@@ -136,10 +138,10 @@ instance Monoid All where
     mempty = All True
 
 -- | `Ternary` monoid under disjunction @(`Algebra.Lattice.\/`)@ \/
--- @"Data.Ternary".`Ternary.or`@.
+-- @"Data.Ternary".`Data.Ternary.or`@.
 --
 -- @
--- `Any` x `<>` `Any` y = `Any` (x \`"Data.Ternary".`Ternary.or`\` y)
+-- `Any` x `<>` `Any` y = `Any` (x \`"Data.Ternary".`Data.Ternary.or`\` y)
 -- @
 --
 -- === Notes:

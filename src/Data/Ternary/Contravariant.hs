@@ -65,6 +65,8 @@ import Data.Ternary.Internal.Core (Ternary(IsBool), )
 -- use the `Data.Bool.Bool` type. This module provides alternative to these
 -- that use `Ternary` instead.
 
+-- ----------------------------------------------------------------------------
+
 -- $importing
 --
 -- #importing#
@@ -100,6 +102,8 @@ import Data.Ternary.Internal.Core (Ternary(IsBool), )
 --     import "Data.Contravariant" hiding ({-list of conflicting definitions-})
 --     import "Data.Contravariant.Ternary" ({-explicit import list-})
 --     @
+
+-- ----------------------------------------------------------------------------
 
 -- | Predicate, as defined here, is a function that takes an argument and
 -- returns a ternary logical value. There is also
