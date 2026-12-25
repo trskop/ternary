@@ -5,7 +5,7 @@ cabal-version: 1.12
 -- see: https://github.com/sol/hpack
 
 name:           ternary
-version:        0.0.2.1
+version:        0.1.0.0
 synopsis:       Versatile implementation of three-valued logic
 description:    Versatile implementation of three-valued logic that can be used as a drop-in
                 replacement for the standard @Bool@ type.
@@ -71,6 +71,7 @@ library
       LambdaCase
       NoImplicitPrelude
       PatternSynonyms
+      ScopedTypeVariables
       TypeApplications
       TypeOperators
   other-extensions:
@@ -116,9 +117,9 @@ test-suite ternary-unit-test
       LambdaCase
       NoImplicitPrelude
       PatternSynonyms
+      ScopedTypeVariables
       TypeApplications
       TypeOperators
-      ScopedTypeVariables
   other-extensions:
       CPP
   ghc-options: -Wall -Wcompat -Wimplicit-prelude -Winvalid-haddock -Wmissing-deriving-strategies -Wmissing-export-lists -Woperator-whitespace -Wprepositive-qualified-module -Wunused-packages -threaded -rtsopts -with-rtsopts=-N

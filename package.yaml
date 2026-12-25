@@ -1,5 +1,5 @@
 name: &this ternary
-version: "0.0.2.1"
+version: "0.1.0.0"
 synopsis: |
   Versatile implementation of three-valued logic
 
@@ -52,6 +52,7 @@ default-extensions:
   - LambdaCase # GHC ≥7.6
   - NoImplicitPrelude # GHC ≥6.8
   - PatternSynonyms # GHC ≥7.8
+  - ScopedTypeVariables # GHC ≥6.8
   - TypeApplications # GHC ≥8.0
   - TypeOperators # GHC ≥6.8
 
@@ -127,9 +128,6 @@ tests:
   ternary-unit-test:
     source-dirs: test
     main: Main.hs
-
-    default-extensions:
-      - ScopedTypeVariables # GHC ≥6.8
 
     dependencies:
       - *this

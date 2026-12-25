@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 -- |
 -- Module:      Data.Ternary.Contravariant
 -- Description: Definitions from Data.Contravariant adapted to Ternary
@@ -30,14 +29,15 @@ module Data.Ternary.Contravariant
 
 import Data.Eq (Eq, (==), )
 import Data.Function (on, )
-import Data.Functor ((<$>), )
+import Data.Functor ((<$>), (<&>), )
 import Data.Functor.Contravariant
     ( Comparison(Comparison)
     , Contravariant(contramap)
     , Op(Op)
     , )
+import Data.Int (Int64, )
 import Data.Monoid (Monoid, )
-import Data.Ord (Ordering(EQ), )
+import Data.Ord (Ordering(EQ), comparing, )
 import Data.Semigroup (Semigroup, )
 
 import Algebra.Heyting (Heyting, )
@@ -237,11 +237,12 @@ instance Contravariant Equivalence where
     contramap :: (b -> a) -> (Equivalence a -> Equivalence b)
     contramap f (Equivalence g) = Equivalence (g `on` f)
 
-#if MIN_VERSION_QuickCheck(2,17,0)
 instance QuickCheck.CoArbitrary a => QuickCheck.Arbitrary (Equivalence a) where
     arbitrary :: QuickCheck.Gen (Equivalence a)
-    arbitrary = comparisonEquivalence <$> QuickCheck.arbitrary
-#endif
+    arbitrary = do
+        QuickCheck.arbitrary @(a -> Int64) <&> \f ->
+            Equivalence \x y ->
+                IsBool (comparing f x y == EQ)
 
 -- | Check for equivalence with `Data.Ternary.eq`.
 --
